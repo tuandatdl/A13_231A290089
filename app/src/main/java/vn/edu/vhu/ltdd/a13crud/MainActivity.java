@@ -10,6 +10,7 @@ import android.widget.TextView;
 import androidx.activity.EdgeToEdge;
 import androidx.activity.result.ActivityResultLauncher;
 import androidx.activity.result.contract.ActivityResultContracts;
+import androidx.annotation.NonNull;
 import androidx.appcompat.app.AlertDialog;
 import androidx.appcompat.app.AppCompatActivity;
 import androidx.appcompat.widget.SearchView;
@@ -40,6 +41,8 @@ public class MainActivity extends AppCompatActivity implements SinhVienAdapter.O
     private TextView tvTrong, tvThongKe;
     private String tuKhoa = "";
     private int kieuSapXep = SinhVienDao.SX_HO_TEN;
+    private static final String KEY_TU_KHOA = "tu_khoa";
+    private static final String KEY_SAP_XEP = "kieu_sap_xep";
 
     private final ActivityResultLauncher<Intent> moForm =
             registerForActivityResult(new ActivityResultContracts.StartActivityForResult(), kq -> {
@@ -75,7 +78,19 @@ public class MainActivity extends AppCompatActivity implements SinhVienAdapter.O
 
         fab.setOnClickListener(v -> moForm.launch(FormActivity.intentThemMoi(this)));
 
+        if (savedInstanceState != null) {
+            tuKhoa = savedInstanceState.getString(KEY_TU_KHOA, "");
+            kieuSapXep = savedInstanceState.getInt(KEY_SAP_XEP, SinhVienDao.SX_HO_TEN);
+        }
+
         napLai();
+    }
+
+    @Override
+    protected void onSaveInstanceState(@NonNull Bundle outState) {
+        super.onSaveInstanceState(outState);
+        outState.putString(KEY_TU_KHOA, tuKhoa);
+        outState.putInt(KEY_SAP_XEP, kieuSapXep);
     }
 
     // --- MENU & TÌM KIẾM ---
